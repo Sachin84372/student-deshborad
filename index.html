@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Progress Prediction Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ===================== Sidebar ===================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">EduPredict</div>
+
+      <ul class="sidebar-links">
+        <li class="nav-item active" data-section="dashboardSection">
+          Dashboard
+        </li>
+        <li class="nav-item" data-section="studentsSection">Students</li>
+        <li class="nav-item" data-section="predictionsSection">Predictions</li>
+        <li class="nav-item" data-section="reportsSection">Reports</li>
+        <li class="nav-item" data-section="attendanceSection">Attendance</li>
+        <li class="nav-item" data-section="settingsSection">Settings</li>
+      </ul>
+    </aside>
+
+    <!-- ===================== Main Content ===================== -->
+    <div class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="left-topbar">
+          <button class="menu-btn" id="menuBtn">☰</button>
+          <h2 id="pageTitle">
+            Student Progress Prediction & Performance Dashboard
+          </h2>
+        </div>
+
+        <div class="topbar-right">
+          <input type="text" id="searchInput" placeholder="Search student..." />
+          <button id="searchBtn">Search</button>
+        </div>
+      </header>
+
+      <!-- ========================================================= -->
+      <!-- ===================== DASHBOARD SECTION ================== -->
+      <!-- ========================================================= -->
+      <section class="content-section active-section" id="dashboardSection">
+        <!-- Summary Cards -->
+        <section class="summary-cards reveal">
+          <div class="summary-card">
+            <h3>Total Students</h3>
+            <p id="totalStudents">0</p>
+          </div>
+
+          <div class="summary-card">
+            <h3>Average Performance</h3>
+            <p id="avgPerformance">0%</p>
+          </div>
+
+          <div class="summary-card">
+            <h3>At Risk Students</h3>
+            <p id="riskStudents">0</p>
+          </div>
+
+          <div class="summary-card">
+            <h3>High Performers</h3>
+            <p id="topStudents">0</p>
+          </div>
+        </section>
+
+        <section class="dashboard-grid">
+          <!-- Left Panel -->
+          <div class="left-panel">
+            <div class="panel reveal">
+              <div class="panel-header">
+                <h3>Student Performance Overview</h3>
+              </div>
+
+              <div class="student-cards" id="studentCards">
+                <!-- JS se cards aayenge -->
+              </div>
+            </div>
+
+            <div class="panel reveal">
+              <div class="panel-header">
+                <h3>Recent Student Records</h3>
+              </div>
+
+              <div class="table-wrapper">
+                <table id="dashboardStudentTable">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Course</th>
+                      <th>Attendance</th>
+                      <th>Performance</th>
+                      <th>Prediction</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Panel -->
+          <div class="right-panel">
+            <div class="panel reveal">
+              <div class="panel-header">
+                <h3>Performance Prediction</h3>
+              </div>
+
+              <div class="prediction-box">
+                <h4 id="predictedName">Select Student</h4>
+                <p>Expected Semester Performance</p>
+                <div class="prediction-score" id="predictionScore">--%</div>
+                <span class="prediction-tag" id="predictionTag"
+                  >Prediction Pending</span
+                >
+              </div>
+            </div>
+
+            <div class="panel reveal">
+              <div class="panel-header">
+                <h3>Subject Wise Progress</h3>
+              </div>
+
+              <div class="progress-group" id="subjectProgress">
+                <div class="progress-item">
+                  <div class="progress-top">
+                    <span>Mathematics</span>
+                    <span id="mathValue">0%</span>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress-fill math" id="mathBar"></div>
+                  </div>
+                </div>
+
+                <div class="progress-item">
+                  <div class="progress-top">
+                    <span>Programming</span>
+                    <span id="programmingValue">0%</span>
+                  </div>
+                  <div class="progress-bar">
+                    <div
+                      class="progress-fill programming"
+                      id="programmingBar"
+                    ></div>
+                  </div>
+                </div>
+
+                <div class="progress-item">
+                  <div class="progress-top">
+                    <span>DBMS</span>
+                    <span id="dbmsValue">0%</span>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress-fill dbms" id="dbmsBar"></div>
+                  </div>
+                </div>
+
+                <div class="progress-item">
+                  <div class="progress-top">
+                    <span>English</span>
+                    <span id="englishValue">0%</span>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress-fill english" id="englishBar"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel reveal">
+              <div class="panel-header">
+                <h3>AI Insights</h3>
+              </div>
+
+              <div class="insight-list" id="insightList">
+                <div class="insight-item">
+                  <strong>Dashboard Insight</strong>
+                  <p>
+                    Select a student card to view personalized prediction and
+                    subject progress.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- ===================== STUDENTS SECTION =================== -->
+      <!-- ========================================================= -->
+      <section class="content-section" id="studentsSection">
+        <div class="section-header">
+          <h2>Students Management</h2>
+          <p>
+            Add students, manage records, and update their performance details.
+          </p>
+        </div>
+
+        <div class="students-layout">
+          <!-- Add Student Form -->
+          <div class="panel reveal">
+            <div class="panel-header">
+              <h3>Add New Student</h3>
+            </div>
+
+            <form id="studentForm" class="student-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Student Name</label>
+                  <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter name"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label>Course</label>
+                  <input
+                    type="text"
+                    id="studentCourse"
+                    placeholder="e.g. BTech CSE"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label>Attendance (%)</label>
+                  <input
+                    type="number"
+                    id="studentAttendance"
+                    min="0"
+                    max="100"
+                    placeholder="0-100"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label>Performance (%)</label>
+                  <input
+                    type="number"
+                    id="studentPerformance"
+                    min="0"
+                    max="100"
+                    placeholder="0-100"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label>Mathematics (%)</label>
+                  <input
+                    type="number"
+                    id="studentMath"
+                    min="0"
+                    max="100"
+                    placeholder="0-100"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label>Programming (%)</label>
+                  <input
+                    type="number"
+                    id="studentProgramming"
+                    min="0"
+                    max="100"
+                    placeholder="0-100"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label>DBMS (%)</label>
+                  <input
+                    type="number"
+                    id="studentDbms"
+                    min="0"
+                    max="100"
+                    placeholder="0-100"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label>English (%)</label>
+                  <input
+                    type="number"
+                    id="studentEnglish"
+                    min="0"
+                    max="100"
+                    placeholder="0-100"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="primary-btn">Add Student</button>
+                <button
+                  type="button"
+                  id="clearStudentForm"
+                  class="secondary-btn"
+                >
+                  Clear
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Students Table -->
+          <div class="panel reveal">
+            <div class="panel-header">
+              <h3>All Students</h3>
+            </div>
+
+            <div class="table-wrapper">
+              <table id="studentsTable">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Course</th>
+                    <th>Attendance</th>
+                    <th>Performance</th>
+                    <th>Risk</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- ===================== PREDICTIONS SECTION =============== -->
+      <!-- ========================================================= -->
+      <section class="content-section" id="predictionsSection">
+        <div class="section-header">
+          <h2>Predictions</h2>
+          <p>
+            Performance forecast, risk level, and support recommendations for
+            students.
+          </p>
+        </div>
+
+        <div class="predictions-grid">
+          <div class="panel reveal">
+            <div class="panel-header">
+              <h3>Prediction Summary</h3>
+            </div>
+
+            <div class="prediction-large-card">
+              <h3 id="predictionsSelectedName">Select a Student</h3>
+              <p id="predictionsSelectedCourse">Course will appear here</p>
+
+              <div class="prediction-metrics">
+                <div class="metric-box">
+                  <span>Current Score</span>
+                  <h4 id="predictionsCurrentScore">--%</h4>
+                </div>
+
+                <div class="metric-box">
+                  <span>Predicted Score</span>
+                  <h4 id="predictionsPredictedScore">--%</h4>
+                </div>
+
+                <div class="metric-box">
+                  <span>Risk Level</span>
+                  <h4 id="predictionsRiskLevel">--</h4>
+                </div>
+              </div>
+
+              <div class="recommendation-box" id="predictionRecommendation">
+                Select a student from Dashboard cards or Students table to see
+                prediction details.
+              </div>
+            </div>
+          </div>
+
+          <div class="panel reveal">
+            <div class="panel-header">
+              <h3>Prediction Rules</h3>
+            </div>
+
+            <div class="insight-list">
+              <div class="insight-item">
+                <strong>High Risk</strong>
+                <p>Performance below 60% or attendance below 70%.</p>
+              </div>
+              <div class="insight-item">
+                <strong>Medium Risk</strong>
+                <p>Performance between 60% and 75% with moderate attendance.</p>
+              </div>
+              <div class="insight-item">
+                <strong>Low Risk / Excellent</strong>
+                <p>
+                  Strong performance and good attendance indicate better
+                  outcomes.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- ===================== REPORTS SECTION ==================== -->
+      <!-- ========================================================= -->
+      <section class="content-section" id="reportsSection">
+        <div class="section-header">
+          <h2>Reports</h2>
+          <p>
+            Performance analytics, top performers, and at-risk student report.
+          </p>
+        </div>
+
+        <div class="reports-grid">
+          <div class="panel reveal">
+            <div class="panel-header">
+              <h3>Top Performers</h3>
+            </div>
+            <div id="topPerformersList" class="report-list"></div>
+          </div>
+
+          <div class="panel reveal">
+            <div class="panel-header">
+              <h3>At Risk Students</h3>
+            </div>
+            <div id="riskStudentsList" class="report-list"></div>
+          </div>
+
+          <div class="panel reveal">
+            <div class="panel-header">
+              <h3>Overall Report</h3>
+            </div>
+            <div class="overall-report" id="overallReportBox">
+              <!-- JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- ===================== ATTENDANCE SECTION ================ -->
+      <!-- ========================================================= -->
+      <section class="content-section" id="attendanceSection">
+        <div class="section-header">
+          <h2>Attendance</h2>
+          <p>Track attendance and identify students who need support.</p>
+        </div>
+
+        <div class="panel reveal">
+          <div class="panel-header">
+            <h3>Attendance Overview</h3>
+          </div>
+
+          <div class="table-wrapper">
+            <table id="attendanceTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Course</th>
+                  <th>Attendance</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- ===================== SETTINGS SECTION =================== -->
+      <!-- ========================================================= -->
+      <section class="content-section" id="settingsSection">
+        <div class="section-header">
+          <h2>Settings</h2>
+          <p>Dashboard preferences and system settings.</p>
+        </div>
+
+        <div class="settings-grid">
+          <div class="panel reveal">
+            <div class="panel-header">
+              <h3>Theme Settings</h3>
+            </div>
+            <div class="setting-card">
+              <h4>Dashboard Theme</h4>
+              <p>Current theme: Purple + Teal Education Theme</p>
+              <button class="primary-btn" disabled>Theme Active</button>
+            </div>
+          </div>
+
+          <div class="panel reveal">
+            <div class="panel-header">
+              <h3>Notifications</h3>
+            </div>
+            <div class="setting-card">
+              <h4>Student Alerts</h4>
+              <p>Receive alerts for high-risk and low-attendance students.</p>
+              <button class="secondary-btn" disabled>Enabled</button>
+            </div>
+          </div>
+
+          <div class="panel reveal">
+            <div class="panel-header">
+              <h3>Account</h3>
+            </div>
+            <div class="setting-card">
+              <h4>Admin Profile</h4>
+              <p>Dashboard Admin access for monitoring students and reports.</p>
+              <button class="secondary-btn" disabled>Manage</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
